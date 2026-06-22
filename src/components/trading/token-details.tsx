@@ -16,9 +16,6 @@ export function TokenDetails({ token }: { token: Token }) {
 
   useEffect(() => {
     let alive = true;
-    setOverview(token);
-    setHolders(generateHolders(token));
-    setTrades(generateLiveTrades(token));
 
     Promise.allSettled([
       fetch(`/api/tokens/${encodeURIComponent(token.address)}/overview`).then((res) => res.json()),

@@ -16,7 +16,7 @@ export function TradingTerminal() {
   const searchParams = useSearchParams();
   const selectedAddress = searchParams.get('token');
   const [tokens, setTokens] = useState<Token[]>(demoTokens);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const selectedToken = useMemo(
     () => tokens.find((token) => token.address === selectedAddress) ?? getTokenByAddress(selectedAddress),
     [selectedAddress, tokens]
@@ -24,7 +24,6 @@ export function TradingTerminal() {
 
   useEffect(() => {
     let alive = true;
-    setLoading(true);
     fetch('/api/tokens/trending')
       .then((response) => response.json())
       .then((body: { data?: Token[] }) => {
@@ -62,7 +61,7 @@ export function TradingTerminal() {
       <MarketStatus />
       <div className="grid min-h-[760px] gap-4 xl:grid-cols-[350px_minmax(0,1fr)_390px]">
         <TokenList loading={loading} onSelect={onSelect} selectedAddress={selectedToken.address} tokens={tokens} />
-        <TokenDetails token={selectedToken} />
+        <TokenDetails key={selectedToken.address} token={selectedToken} />
         <div className="space-y-4">
           <OrderTicket token={selectedToken} />
           <UserPosition token={selectedToken} />

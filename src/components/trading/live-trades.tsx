@@ -7,8 +7,15 @@ import type { LiveTrade, Token } from '@/types/token';
 
 export function LiveTrades({ initialTrades, token }: { initialTrades: LiveTrade[]; token: Token }) {
   const [trades, setTrades] = useState(initialTrades);
+  const [seenInitial, setSeenInitial] = useState(initialTrades);
+  const [now, setNow] = useState(0);
 
-  useEffect(() => setTrades(initialTrades), [initialTrades]);
+  // Reset the local tape when the parent hands down a new set of trades
+  // (e.g. when the live fetch resolves). Done during render per React guidance.
+  if (seenInitial !== initialTrades) {
+    setSeenInitial(initialTrades);
+    setTrades(initialTrades);
+  }
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -17,6 +24,12 @@ export function LiveTrades({ initialTrades, token }: { initialTrades: LiveTrade[
     }, 3500);
     return () => window.clearInterval(interval);
   }, [token]);
+
+  // Tick a clock so "Xs ago" stays fresh without calling Date.now() during render.
+  useEffect(() => {
+    const clock = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(clock);
+  }, []);
 
   return (
     <div className="rounded-[1.8rem] border border-white/10 bg-black/35 p-4">
@@ -35,7 +48,7 @@ export function LiveTrades({ initialTrades, token }: { initialTrades: LiveTrade[
           <div className="flex items-center justify-between rounded-2xl bg-white/[0.03] p-3" key={trade.id}>
             <div>
               <p className="font-black text-white">{shortenWallet(trade.wallet, 8, 4)}</p>
-              <p className="text-xs text-white/40">{Math.max(1, Math.round((Date.now() - trade.timestamp) / 1000))}s ago</p>
+              <p className="text-xs text-white/40">{Math.max(1, Math.round((now - trade.timestamp) / 1000))}s ago</p>
             </div>
             <div className="text-right">
               <p className={cn('font-black uppercase', trade.side === 'buy' ? 'text-chad-green' : 'text-chad-red')}>{trade.side}</p>
