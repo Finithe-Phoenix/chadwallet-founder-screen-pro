@@ -1,0 +1,16 @@
+{
+  "name": "ChadWallet Founder Screen",
+  "short_name": "ChadWallet",
+  "description": "Solana social trading landing page and terminal preview.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030403",
+  "theme_color": "#00e676",
+  "icons": [
+    {
+      "src": "/chadwallet-mark.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

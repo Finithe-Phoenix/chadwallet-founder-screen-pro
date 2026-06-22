@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+dist
+.env
+.env*.local
+.vercel
+.turbo
+.DS_Store
+coverage
+*.log
+
+# Brand asset download (originals are copied into public/)
+*.zip
