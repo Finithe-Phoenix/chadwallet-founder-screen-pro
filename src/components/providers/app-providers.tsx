@@ -13,7 +13,9 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       appId={publicEnv.privyAppId}
       clientId={publicEnv.privyClientId || undefined}
       config={{
-        loginMethods: ['google', 'apple', 'email'],
+        // Apple is wired and ready — re-add 'apple' here once Apple Developer
+        // OAuth credentials are configured in the Privy dashboard.
+        loginMethods: ['google', 'email'],
         appearance: {
           theme: 'dark',
           accentColor: '#00e676',
