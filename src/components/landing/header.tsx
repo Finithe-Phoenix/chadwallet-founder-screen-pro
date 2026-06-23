@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Activity, Github, Rocket, Sparkles } from 'lucide-react';
 import { AuthButton } from '@/components/auth/auth-button';
+import { MobileNav } from '@/components/landing/mobile-nav';
 import { ChadLogo } from '@/components/brand/chad-logo';
 import { cn } from '@/lib/utils';
 
@@ -50,6 +51,7 @@ export function Header({ compact = false }: { compact?: boolean }) {
             <Github className="h-4 w-4" />
           </Link>
           <AuthButton compact={compact} />
+          <MobileNav />
         </div>
       </div>
     </header>

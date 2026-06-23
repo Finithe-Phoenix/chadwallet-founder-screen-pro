@@ -45,13 +45,22 @@ const config: Config = {
         pulseGlow: {
           '0%, 100%': { opacity: '0.45' },
           '50%': { opacity: '1' }
+        },
+        fadeUp: {
+          from: { opacity: '0', transform: 'translateY(18px)' },
+          to: { opacity: '1', transform: 'translateY(0)' }
+        },
+        shimmer: {
+          '100%': { transform: 'translateX(100%)' }
         }
       },
       animation: {
         tickerLeft: 'tickerLeft 34s linear infinite',
         tickerRight: 'tickerRight 38s linear infinite',
         floaty: 'floaty 6s ease-in-out infinite',
-        pulseGlow: 'pulseGlow 3s ease-in-out infinite'
+        pulseGlow: 'pulseGlow 3s ease-in-out infinite',
+        fadeUp: 'fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
+        shimmer: 'shimmer 1.6s ease-in-out infinite'
       }
     }
   },

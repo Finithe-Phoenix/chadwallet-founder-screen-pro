@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { ArrowDownUp, ShieldAlert, Sparkles, Zap } from 'lucide-react';
+import { ArrowDownUp, CheckCircle2, ShieldAlert, Sparkles, Zap } from 'lucide-react';
 import { formatCurrency, cn } from '@/lib/utils';
 import type { Token } from '@/types/token';
 
@@ -13,6 +13,12 @@ export function OrderTicket({ token }: { token: Token }) {
   const estimatedTokens = useMemo(() => (token.price ? amountNumber / token.price : 0), [amountNumber, token.price]);
   const estimatedFee = Math.max(0.02, amountNumber * 0.0015);
   const priceImpact = Math.min(8.5, Math.max(0.05, (amountNumber / Math.max(token.liquidity, 1)) * 100));
+
+  // The preview auto-clears whenever any input changes: we snapshot the order
+  // signature on preview, and only show the result while it still matches.
+  const signature = `${side}|${amount}|${slippage}|${token.address}`;
+  const [previewSignature, setPreviewSignature] = useState<string | null>(null);
+  const previewed = previewSignature === signature;
 
   return (
     <aside className="glass rounded-[2rem] p-5">
@@ -105,10 +111,44 @@ export function OrderTicket({ token }: { token: Token }) {
           </div>
         </div>
 
-        <button className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-chad-green px-5 py-4 font-black text-black shadow-glow transition hover:scale-[1.01]" type="button">
+        <button
+          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-chad-green px-5 py-4 font-black text-black shadow-glow transition hover:scale-[1.01]"
+          onClick={() => setPreviewSignature(signature)}
+          type="button"
+        >
           <Zap className="h-5 w-5" />
           Preview {side}
         </button>
+
+        {previewed ? (
+          <div className="animate-fadeUp rounded-3xl border border-chad-green/25 bg-chad-green/[0.07] p-4">
+            <p className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.14em] text-chad-green">
+              <CheckCircle2 className="h-4 w-4" />
+              Order preview ready
+            </p>
+            <p className="mt-2 leading-6 text-white/70">
+              {side === 'buy' ? 'Buy' : 'Sell'} <span className="font-black text-white">{formatCurrency(amountNumber, 2)}</span> of{' '}
+              <span className="font-black text-white">${token.symbol}</span> ≈{' '}
+              <span className="font-black text-white">
+                {estimatedTokens.toLocaleString('en-US', { maximumFractionDigits: token.price < 0.01 ? 0 : 4 })} {token.symbol}
+              </span>
+            </p>
+            <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
+              <div className="panel-soft rounded-2xl p-2">
+                <p className="text-white/40">Impact</p>
+                <p className="font-black text-white">{priceImpact.toFixed(2)}%</p>
+              </div>
+              <div className="panel-soft rounded-2xl p-2">
+                <p className="text-white/40">Slippage</p>
+                <p className="font-black text-white">{slippage || '0'}%</p>
+              </div>
+              <div className="panel-soft rounded-2xl p-2">
+                <p className="text-white/40">Fee</p>
+                <p className="font-black text-white">{formatCurrency(estimatedFee, 4)}</p>
+              </div>
+            </div>
+          </div>
+        ) : null}
 
         <button className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-chad-green/20 bg-chad-green/10 px-5 py-3 font-black text-chad-green transition hover:bg-chad-green hover:text-black" type="button">
           <Sparkles className="h-5 w-5" />

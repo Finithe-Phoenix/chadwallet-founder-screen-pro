@@ -7,6 +7,7 @@ import { ConversionSection } from '@/components/landing/conversion-section';
 import { DeliverySection } from '@/components/landing/delivery-section';
 import { Footer } from '@/components/landing/footer';
 import { TokenBanner } from '@/components/token-banner';
+import { Reveal } from '@/components/ui/reveal';
 import { bannerTokens } from '@/lib/mock-data';
 
 export default function HomePage() {
@@ -18,11 +19,21 @@ export default function HomePage() {
       <TokenBanner tokens={bannerTokens} direction="left" />
       <Header />
       <Hero />
-      <AppShowcase />
-      <FounderProof />
-      <AlphaLoop />
-      <ConversionSection />
-      <DeliverySection />
+      <Reveal>
+        <AppShowcase />
+      </Reveal>
+      <Reveal>
+        <FounderProof />
+      </Reveal>
+      <Reveal>
+        <AlphaLoop />
+      </Reveal>
+      <Reveal>
+        <ConversionSection />
+      </Reveal>
+      <Reveal>
+        <DeliverySection />
+      </Reveal>
       <TokenBanner tokens={bannerTokens} direction="right" />
       <Footer />
     </main>
