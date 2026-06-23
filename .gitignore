@@ -12,3 +12,5 @@ coverage
 
 # Brand asset download (originals are copied into public/)
 *.zip
+
+.vercel
