@@ -1,11 +1,12 @@
 'use client';
 
 import { PrivyProvider } from '@privy-io/react-auth';
+import { ToasterProvider } from '@/components/ui/toaster';
 import { publicEnv } from '@/lib/env';
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   if (!publicEnv.privyAppId) {
-    return <>{children}</>;
+    return <ToasterProvider>{children}</ToasterProvider>;
   }
 
   return (
@@ -28,7 +29,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         }
       }}
     >
-      {children}
+      <ToasterProvider>{children}</ToasterProvider>
     </PrivyProvider>
   );
 }

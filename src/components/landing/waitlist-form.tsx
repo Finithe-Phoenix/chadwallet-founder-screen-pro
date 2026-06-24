@@ -2,24 +2,41 @@
 
 import { FormEvent, useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { useToast } from '@/components/ui/toaster';
 
 export function WaitlistForm() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
+  const { toast } = useToast();
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus('loading');
     setMessage('');
-    const response = await fetch('/api/waitlist', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email, source: 'landing-demo' })
-    });
-    const body = (await response.json()) as { ok: boolean; message?: string; mode?: string };
-    setStatus(body.ok ? 'success' : 'error');
-    setMessage(body.message ?? (body.ok ? 'Captured.' : 'Could not capture email.'));
+    try {
+      const response = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email, source: 'landing-demo' })
+      });
+      const body = (await response.json()) as { ok: boolean; message?: string; mode?: string };
+      setStatus(body.ok ? 'success' : 'error');
+      setMessage(body.message ?? (body.ok ? 'Captured.' : 'Could not capture email.'));
+      if (body.ok) {
+        toast({
+          variant: 'success',
+          title: body.mode === 'live' ? "You're on the list" : 'Captured in demo mode',
+          description: body.mode === 'live' ? `We saved ${email}.` : 'Set Supabase env vars to persist real signups.'
+        });
+      } else {
+        toast({ variant: 'error', title: 'Could not capture email', description: 'Please check the address and try again.' });
+      }
+    } catch {
+      setStatus('error');
+      setMessage('Could not capture email.');
+      toast({ variant: 'error', title: 'Network error', description: 'We could not reach the waitlist service.' });
+    }
   }
 
   return (

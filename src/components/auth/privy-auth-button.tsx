@@ -1,11 +1,33 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { usePrivy } from '@privy-io/react-auth';
 import { LogOut, Wallet } from 'lucide-react';
+import { useToast } from '@/components/ui/toaster';
 import { cn, shortenWallet } from '@/lib/utils';
 
 export default function PrivyAuthButton({ compact = false }: { compact?: boolean }) {
   const { ready, authenticated, login, logout, user } = usePrivy();
+  const router = useRouter();
+  const pathname = usePathname();
+  const { toast } = useToast();
+  // Tracks the previous auth state so we only react to a fresh login
+  // transition (false → true), not to returning users already signed in.
+  const wasAuthenticated = useRef<boolean | null>(null);
+
+  useEffect(() => {
+    if (!ready) return;
+    if (wasAuthenticated.current === null) {
+      wasAuthenticated.current = authenticated;
+      return;
+    }
+    if (!wasAuthenticated.current && authenticated) {
+      toast({ variant: 'success', title: 'Welcome to ChadWallet', description: 'Opening the trading terminal…' });
+      if (pathname !== '/trade') router.push('/trade');
+    }
+    wasAuthenticated.current = authenticated;
+  }, [ready, authenticated, pathname, router, toast]);
 
   if (!ready) {
     return (
