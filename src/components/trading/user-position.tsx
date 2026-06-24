@@ -21,19 +21,19 @@ export function UserPosition({ token }: { token: Token }) {
         </div>
         <div className="mt-5 grid grid-cols-2 gap-3 text-sm">
           <div className="panel-soft rounded-2xl p-3">
-            <p className="text-white/35">Size</p>
+            <p className="text-white/50">Size</p>
             <p className="font-black text-white">{size.toLocaleString()} {token.symbol}</p>
           </div>
           <div className="panel-soft rounded-2xl p-3">
-            <p className="text-white/35">Value</p>
+            <p className="text-white/50">Value</p>
             <p className="font-black text-white">{formatCurrency(value, 0)}</p>
           </div>
           <div className="panel-soft rounded-2xl p-3">
-            <p className="text-white/35">Entry</p>
+            <p className="text-white/50">Entry</p>
             <p className="font-black text-white">{formatCurrency(entry, token.price < 0.01 ? 6 : 2)}</p>
           </div>
           <div className="panel-soft rounded-2xl p-3">
-            <p className="text-white/35">Mark</p>
+            <p className="text-white/50">Mark</p>
             <p className="font-black text-white">{formatCurrency(token.price, token.price < 0.01 ? 6 : 2)}</p>
           </div>
         </div>
@@ -42,7 +42,7 @@ export function UserPosition({ token }: { token: Token }) {
       <div className="mt-4 rounded-3xl border border-white/10 bg-black/35 p-4">
         <div className="mb-3 flex items-center justify-between">
           <p className="font-black text-white">Portfolio</p>
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-white/35">paper</p>
+          <p className="text-xs font-black uppercase tracking-[0.16em] text-white/50">paper</p>
         </div>
         <div className="space-y-2">
           {demoPortfolio.map((position) => (

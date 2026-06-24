@@ -13,6 +13,7 @@ export function TokenDetails({ token }: { token: Token }) {
   const [overview, setOverview] = useState<Token>(token);
   const [holders, setHolders] = useState<Holder[]>(() => generateHolders(token));
   const [trades, setTrades] = useState<LiveTrade[]>(() => generateLiveTrades(token));
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -29,6 +30,7 @@ export function TokenDetails({ token }: { token: Token }) {
       if (tradesResult.status === 'fulfilled' && tradesResult.value?.data) {
         setTrades(tradesResult.value.data as LiveTrade[]);
       }
+      setLoaded(true);
     });
 
     return () => {
@@ -70,7 +72,7 @@ export function TokenDetails({ token }: { token: Token }) {
           <p className="text-sm text-white/45">Price</p>
           <p className="text-3xl font-black text-white">{formatCurrency(overview.price, overview.price < 0.01 ? 6 : 2)}</p>
           <p className={overview.change24h >= 0 ? 'font-black text-chad-green' : 'font-black text-chad-red'}>{formatPercent(overview.change24h)}</p>
-          <p className="mt-2 text-xs text-white/35">{shortenWallet(overview.address, 5, 5)}</p>
+          <p className="mt-2 text-xs text-white/50">{shortenWallet(overview.address, 5, 5)}</p>
         </div>
       </div>
 
@@ -78,7 +80,7 @@ export function TokenDetails({ token }: { token: Token }) {
         {stats.map(({ label, value, icon: Icon }) => (
           <div className="panel-soft rounded-3xl p-4" key={label}>
             <Icon className="mb-3 h-5 w-5 text-chad-green" />
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/35">{label}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/50">{label}</p>
             <p className="mt-1 text-xl font-black text-white">{value}</p>
           </div>
         ))}
@@ -87,22 +89,22 @@ export function TokenDetails({ token }: { token: Token }) {
       <div className="mb-4 grid gap-3 md:grid-cols-4">
         <div className="rounded-3xl border border-chad-green/10 bg-chad-green/[0.055] p-4">
           <Flame className="mb-3 h-5 w-5 text-chad-green" />
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/35">Social mentions</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/50">Social mentions</p>
           <p className="mt-1 text-xl font-black text-white">{formatCompact(overview.socialMentions ?? 0)}</p>
         </div>
         <div className="panel-soft rounded-3xl p-4">
           <Droplets className="mb-3 h-5 w-5 text-chad-green" />
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/35">Liquidity score</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/50">Liquidity score</p>
           <p className="mt-1 text-xl font-black text-white">{overview.liquidityScore ?? overview.score}/100</p>
         </div>
         <div className="panel-soft rounded-3xl p-4">
           <WalletCards className="mb-3 h-5 w-5 text-chad-green" />
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/35">Top holder</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/50">Top holder</p>
           <p className="mt-1 text-xl font-black text-white">{(overview.holderConcentration ?? 0).toFixed(1)}%</p>
         </div>
         <div className="panel-soft rounded-3xl p-4">
           <Activity className="mb-3 h-5 w-5 text-chad-green" />
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/35">Catalyst</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/50">Catalyst</p>
           <p className="mt-1 text-sm font-black leading-5 text-white">{overview.catalyst ?? overview.launchAge ?? 'Momentum watch'}</p>
         </div>
       </div>
@@ -111,7 +113,7 @@ export function TokenDetails({ token }: { token: Token }) {
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <HoldersList holders={holders} />
-        <LiveTrades initialTrades={trades} token={overview} />
+        <LiveTrades initialTrades={trades} loading={!loaded} token={overview} />
       </div>
     </section>
   );

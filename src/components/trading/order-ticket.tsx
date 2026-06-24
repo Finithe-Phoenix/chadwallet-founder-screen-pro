@@ -50,7 +50,7 @@ export function OrderTicket({ token }: { token: Token }) {
 
       <div className="space-y-3">
         <label className="block rounded-3xl border border-white/10 bg-black/35 p-4">
-          <span className="text-xs font-black uppercase tracking-[0.18em] text-white/35">Pay with USDC</span>
+          <span className="text-xs font-black uppercase tracking-[0.18em] text-white/50">Pay with USDC</span>
           <div className="mt-2 flex items-center justify-between gap-3">
             <input
               className="w-full bg-transparent text-3xl font-black text-white outline-none"
@@ -63,7 +63,7 @@ export function OrderTicket({ token }: { token: Token }) {
         </label>
 
         <div className="highlight-ring rounded-3xl border border-white/10 bg-black/35 p-4">
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-white/35">Receive estimate</p>
+          <p className="text-xs font-black uppercase tracking-[0.18em] text-white/50">Receive estimate</p>
           <p className="mt-2 text-3xl font-black text-white">
             {estimatedTokens.toLocaleString('en-US', { maximumFractionDigits: token.price < 0.01 ? 0 : 4 })} {token.symbol}
           </p>
@@ -84,7 +84,7 @@ export function OrderTicket({ token }: { token: Token }) {
         </div>
 
         <label className="block rounded-3xl border border-white/10 bg-black/35 p-4">
-          <span className="text-xs font-black uppercase tracking-[0.18em] text-white/35">Max slippage</span>
+          <span className="text-xs font-black uppercase tracking-[0.18em] text-white/50">Max slippage</span>
           <div className="mt-2 flex items-center justify-between gap-3">
             <input
               className="w-full bg-transparent text-2xl font-black text-white outline-none"

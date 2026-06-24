@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AreaSeries, ColorType, createChart, type IChartApi, type ISeriesApi, type Time } from 'lightweight-charts';
 import { generatePriceHistory } from '@/lib/mock-data';
-import { formatCurrency } from '@/lib/utils';
+import { cn, formatCurrency } from '@/lib/utils';
 import type { PricePoint, Token } from '@/types/token';
 
 export function PriceChart({ token }: { token: Token }) {
@@ -11,6 +11,7 @@ export function PriceChart({ token }: { token: Token }) {
   const chartRef = useRef<IChartApi | null>(null);
   const seriesRef = useRef<ISeriesApi<'Area'> | null>(null);
   const [points, setPoints] = useState<PricePoint[]>(() => generatePriceHistory(token));
+  const [loaded, setLoaded] = useState(false);
   const lastPoint = points[points.length - 1];
   const firstPoint = points[0];
   const trend = lastPoint && firstPoint ? ((lastPoint.value - firstPoint.value) / firstPoint.value) * 100 : token.change24h;
@@ -24,6 +25,9 @@ export function PriceChart({ token }: { token: Token }) {
       })
       .catch(() => {
         if (alive) setPoints(generatePriceHistory(token));
+      })
+      .finally(() => {
+        if (alive) setLoaded(true);
       });
     return () => {
       alive = false;
@@ -103,7 +107,13 @@ export function PriceChart({ token }: { token: Token }) {
           <p className={trend >= 0 ? 'font-black text-chad-green' : 'font-black text-chad-red'}>{trend >= 0 ? '+' : ''}{trend.toFixed(2)}% chart</p>
         </div>
       </div>
-      <div ref={containerRef} className="h-[360px] w-full" />
+      <div className="relative h-[360px] w-full">
+        <div
+          className={cn('h-full w-full transition-opacity duration-500', loaded ? 'opacity-100' : 'opacity-0')}
+          ref={containerRef}
+        />
+        {!loaded ? <div className="skeleton absolute inset-0 rounded-2xl" aria-hidden /> : null}
+      </div>
     </div>
   );
 }

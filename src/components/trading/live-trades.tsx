@@ -5,7 +5,7 @@ import { generateLiveTrades } from '@/lib/mock-data';
 import { cn, formatCurrency, shortenWallet } from '@/lib/utils';
 import type { LiveTrade, Token } from '@/types/token';
 
-export function LiveTrades({ initialTrades, token }: { initialTrades: LiveTrade[]; token: Token }) {
+export function LiveTrades({ initialTrades, token, loading = false }: { initialTrades: LiveTrade[]; token: Token; loading?: boolean }) {
   const [trades, setTrades] = useState(initialTrades);
   const [seenInitial, setSeenInitial] = useState(initialTrades);
   const [now, setNow] = useState(0);
@@ -44,7 +44,11 @@ export function LiveTrades({ initialTrades, token }: { initialTrades: LiveTrade[
         </span>
       </div>
       <div className="max-h-[360px] space-y-2 overflow-auto pr-1">
-        {trades.map((trade) => (
+        {loading
+          ? Array.from({ length: 5 }).map((_, index) => (
+              <div className="skeleton h-[58px] w-full rounded-2xl" key={`skeleton-${index}`} aria-hidden />
+            ))
+          : trades.map((trade) => (
           <div className="flex items-center justify-between rounded-2xl bg-white/[0.03] p-3" key={trade.id}>
             <div>
               <p className="font-black text-white">{shortenWallet(trade.wallet, 8, 4)}</p>

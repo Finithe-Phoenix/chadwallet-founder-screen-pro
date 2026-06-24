@@ -33,7 +33,11 @@ export function TokenList({
         </div>
       </div>
       <div className="max-h-[720px] overflow-auto p-2">
-        {tokens.map((token, index) => {
+        {loading
+          ? Array.from({ length: 6 }).map((_, index) => (
+              <div className="skeleton mb-2 h-[150px] w-full rounded-3xl border border-white/5" key={`skeleton-${index}`} aria-hidden />
+            ))
+          : tokens.map((token, index) => {
           const selected = token.address === selectedAddress;
           const riskTone = token.risk === 'low' ? 'text-chad-green' : token.risk === 'medium' ? 'text-chad-gold' : 'text-chad-red';
           return (
@@ -61,20 +65,20 @@ export function TokenList({
                   <p className={token.change24h >= 0 ? 'font-black text-chad-green' : 'font-black text-chad-red'}>
                     {formatPercent(token.change24h)}
                   </p>
-                  <p className="mt-1 text-[10px] font-black uppercase tracking-[0.16em] text-white/30">24h</p>
+                  <p className="mt-1 text-[10px] font-black uppercase tracking-[0.16em] text-white/45">24h</p>
                 </div>
               </div>
               <div className="mt-4 grid grid-cols-3 gap-2 text-xs">
                 <div>
-                  <p className="text-white/35">Price</p>
+                  <p className="text-white/50">Price</p>
                   <p className="font-black text-white">{formatCurrency(token.price, token.price < 0.01 ? 6 : 2)}</p>
                 </div>
                 <div>
-                  <p className="text-white/35">Vol</p>
+                  <p className="text-white/50">Vol</p>
                   <p className="font-black text-white">{formatCompact(token.volume24h)}</p>
                 </div>
                 <div>
-                  <p className="text-white/35">Score</p>
+                  <p className="text-white/50">Score</p>
                   <p className="font-black text-chad-green">{token.score}</p>
                 </div>
               </div>

@@ -32,22 +32,22 @@ export function MarketStatus() {
     <div className="grid gap-3 md:grid-cols-4">
       <div className="panel-soft rounded-3xl p-4">
         <Radio className="mb-3 h-5 w-5 text-chad-green" />
-        <p className="text-xs font-black uppercase tracking-[0.16em] text-white/35">Data mode</p>
+        <p className="text-xs font-black uppercase tracking-[0.16em] text-white/50">Data mode</p>
         <p className="mt-1 text-xl font-black text-white">{status?.mode ?? 'syncing'}</p>
       </div>
       <div className="panel-soft rounded-3xl p-4">
         <Server className="mb-3 h-5 w-5 text-chad-green" />
-        <p className="text-xs font-black uppercase tracking-[0.16em] text-white/35">Solana slot</p>
+        <p className="text-xs font-black uppercase tracking-[0.16em] text-white/50">Solana slot</p>
         <p className="mt-1 text-xl font-black text-white">{status?.slot?.toLocaleString() ?? '—'}</p>
       </div>
       <div className="panel-soft rounded-3xl p-4">
         <Gauge className="mb-3 h-5 w-5 text-chad-green" />
-        <p className="text-xs font-black uppercase tracking-[0.16em] text-white/35">RPC latency</p>
+        <p className="text-xs font-black uppercase tracking-[0.16em] text-white/50">RPC latency</p>
         <p className="mt-1 text-xl font-black text-white">{status ? `${status.latencyMs}ms` : '—'}</p>
       </div>
       <div className="rounded-3xl border border-chad-green/10 bg-chad-green/[0.055] p-4 shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
         <Activity className="mb-3 h-5 w-5 text-chad-green" />
-        <p className="text-xs font-black uppercase tracking-[0.16em] text-white/35">Safety mode</p>
+        <p className="text-xs font-black uppercase tracking-[0.16em] text-white/50">Safety mode</p>
         <p className="mt-1 text-xl font-black text-white">Paper only</p>
       </div>
     </div>
