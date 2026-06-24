@@ -2,11 +2,16 @@
 
 import { PrivyProvider } from '@privy-io/react-auth';
 import { ToasterProvider } from '@/components/ui/toaster';
+import { WatchlistProvider } from '@/components/providers/watchlist-provider';
 import { publicEnv } from '@/lib/env';
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   if (!publicEnv.privyAppId) {
-    return <ToasterProvider>{children}</ToasterProvider>;
+    return (
+      <ToasterProvider>
+        <WatchlistProvider>{children}</WatchlistProvider>
+      </ToasterProvider>
+    );
   }
 
   return (
@@ -29,7 +34,9 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         }
       }}
     >
-      <ToasterProvider>{children}</ToasterProvider>
+      <ToasterProvider>
+        <WatchlistProvider>{children}</WatchlistProvider>
+      </ToasterProvider>
     </PrivyProvider>
   );
 }

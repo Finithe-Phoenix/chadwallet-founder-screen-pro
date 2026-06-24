@@ -1,15 +1,19 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Activity, CircleDollarSign, Droplets, Flame, ShieldAlert, UsersRound, WalletCards } from 'lucide-react';
+import { Activity, CircleDollarSign, Copy, Droplets, Flame, ShieldAlert, Star, UsersRound, WalletCards } from 'lucide-react';
 import { HoldersList } from '@/components/trading/holders-list';
 import { LiveTrades } from '@/components/trading/live-trades';
 import { PriceChart } from '@/components/trading/price-chart';
+import { useWatchlist } from '@/components/providers/watchlist-provider';
+import { useToast } from '@/components/ui/toaster';
 import { generateHolders, generateLiveTrades } from '@/lib/mock-data';
 import { cn, formatCompact, formatCurrency, formatPercent, shortenWallet } from '@/lib/utils';
 import type { Holder, LiveTrade, Token } from '@/types/token';
 
 export function TokenDetails({ token }: { token: Token }) {
+  const { isSaved, toggle } = useWatchlist();
+  const { toast } = useToast();
   const [overview, setOverview] = useState<Token>(token);
   const [holders, setHolders] = useState<Holder[]>(() => generateHolders(token));
   const [trades, setTrades] = useState<LiveTrade[]>(() => generateLiveTrades(token));
@@ -46,6 +50,16 @@ export function TokenDetails({ token }: { token: Token }) {
   ];
 
   const riskTone = overview.risk === 'low' ? 'text-chad-green bg-chad-green/10 border-chad-green/20' : overview.risk === 'medium' ? 'text-chad-gold bg-chad-gold/10 border-chad-gold/20' : 'text-chad-red bg-chad-red/10 border-chad-red/20';
+  const starred = isSaved(overview.address);
+
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(overview.address);
+      toast({ variant: 'success', title: 'Address copied', description: shortenWallet(overview.address, 6, 6) });
+    } catch {
+      toast({ variant: 'error', title: 'Could not copy', description: 'Clipboard is unavailable.' });
+    }
+  }
 
   return (
     <section className="glass rounded-[2rem] p-4">
@@ -55,7 +69,22 @@ export function TokenDetails({ token }: { token: Token }) {
             <div className="grid h-14 w-14 place-items-center rounded-3xl bg-white/10 text-3xl">{overview.icon}</div>
             <div>
               <p className="text-xs font-black uppercase tracking-[0.22em] text-chad-green">Middle panel</p>
-              <h2 className="text-3xl font-black text-white">${overview.symbol}</h2>
+              <div className="flex items-center gap-2">
+                <h2 className="text-3xl font-black text-white">${overview.symbol}</h2>
+                <button
+                  aria-label={starred ? `Remove ${overview.symbol} from watchlist` : `Add ${overview.symbol} to watchlist`}
+                  aria-pressed={starred}
+                  className={cn(
+                    'grid h-8 w-8 place-items-center rounded-full border transition',
+                    starred ? 'border-chad-gold/40 bg-chad-gold/15 text-chad-gold' : 'border-white/10 bg-black/40 text-white/45 hover:text-chad-gold'
+                  )}
+                  onClick={() => toggle({ address: overview.address, symbol: overview.symbol })}
+                  title={starred ? 'Remove from watchlist' : 'Add to watchlist'}
+                  type="button"
+                >
+                  <Star className={cn('h-4 w-4', starred && 'fill-chad-gold')} />
+                </button>
+              </div>
             </div>
           </div>
           <p className="mt-3 max-w-2xl leading-7 text-white/55">{overview.narrative}</p>
@@ -72,7 +101,15 @@ export function TokenDetails({ token }: { token: Token }) {
           <p className="text-sm text-white/45">Price</p>
           <p className="text-3xl font-black text-white">{formatCurrency(overview.price, overview.price < 0.01 ? 6 : 2)}</p>
           <p className={overview.change24h >= 0 ? 'font-black text-chad-green' : 'font-black text-chad-red'}>{formatPercent(overview.change24h)}</p>
-          <p className="mt-2 text-xs text-white/50">{shortenWallet(overview.address, 5, 5)}</p>
+          <button
+            className="mt-2 inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-xs text-white/50 transition hover:bg-white/5 hover:text-chad-green"
+            onClick={copyAddress}
+            title="Copy token address"
+            type="button"
+          >
+            {shortenWallet(overview.address, 5, 5)}
+            <Copy className="h-3 w-3" />
+          </button>
         </div>
       </div>
 
