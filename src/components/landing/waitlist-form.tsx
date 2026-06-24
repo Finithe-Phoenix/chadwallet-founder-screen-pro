@@ -2,12 +2,14 @@
 
 import { FormEvent, useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Confetti, makeConfettiPieces, type ConfettiPiece } from '@/components/ui/confetti';
 import { useToast } from '@/components/ui/toaster';
 
 export function WaitlistForm() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
+  const [confetti, setConfetti] = useState<ConfettiPiece[] | null>(null);
   const { toast } = useToast();
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -29,6 +31,8 @@ export function WaitlistForm() {
           title: body.mode === 'live' ? "You're on the list" : 'Captured in demo mode',
           description: body.mode === 'live' ? `We saved ${email}.` : 'Set Supabase env vars to persist real signups.'
         });
+        setConfetti(makeConfettiPieces());
+        window.setTimeout(() => setConfetti(null), 2600);
       } else {
         toast({ variant: 'error', title: 'Could not capture email', description: 'Please check the address and try again.' });
       }
@@ -66,6 +70,7 @@ export function WaitlistForm() {
         </button>
       </form>
       {message ? <p className={status === 'error' ? 'mt-4 text-sm text-chad-red' : 'mt-4 text-sm text-chad-green'}>{message}</p> : null}
+      {confetti ? <Confetti pieces={confetti} /> : null}
     </aside>
   );
 }
