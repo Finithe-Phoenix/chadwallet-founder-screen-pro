@@ -24,9 +24,11 @@ export function TokenBanner({
     <div className={cn('ticker-mask overflow-hidden border-y border-chad-green/10 bg-black/72 backdrop-blur-xl', compact ? 'py-2' : 'py-3')}>
       <div className={cn('flex min-w-max gap-3 px-3', direction === 'left' ? 'animate-tickerLeft' : 'animate-tickerRight')}>
         {duplicated.map((token, index) => {
-          const positive = token.change >= 0;
+          const neutral = token.change === 0;
+          const positive = token.change > 0;
           return (
             <Link
+              aria-label={`Trade ${token.symbol}, ${token.label ?? formatPercent(token.change)} in 24 hours`}
               className="group inline-flex items-center gap-2 rounded-full border border-chad-green/15 bg-gradient-to-r from-chad-panel/95 to-black/90 px-3 py-1.5 text-xs font-black uppercase tracking-[0.16em] text-white/85 shadow-[0_0_24px_rgba(0,230,118,0.04)] transition hover:-translate-y-0.5 hover:border-chad-green/70 hover:bg-chad-green hover:text-black"
               href={token.href}
               key={`${token.symbol}-${index}`}
@@ -35,7 +37,7 @@ export function TokenBanner({
                 <TrendingUp className="h-3 w-3" />
               </span>
               <span>${token.symbol}</span>
-              <span className={cn(positive ? 'text-chad-green group-hover:text-black' : 'text-chad-red group-hover:text-black')}>
+              <span className={cn('group-hover:text-black', neutral ? 'text-white/50' : positive ? 'text-chad-green' : 'text-chad-red')}>
                 {token.label ?? formatPercent(token.change)}
               </span>
               <span className="hidden text-white/30 group-hover:text-black/50 md:inline">tap to trade</span>

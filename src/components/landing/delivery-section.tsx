@@ -1,4 +1,5 @@
 import { Check, Cloud, Database, KeyRound, ServerCog, ShipWheel } from 'lucide-react';
+import { cardHover, cn } from '@/lib/utils';
 
 const stack = [
   { icon: KeyRound, label: 'Privy', detail: 'Google/Apple auth path and embedded Solana wallet configuration.' },
@@ -18,10 +19,12 @@ export function DeliverySection() {
           The package is structured so a startup founder can open the demo quickly, while an engineer can inspect the data boundaries, fallback behavior and deployment path.
         </p>
       </div>
-      <div className="grid gap-4 lg:grid-cols-5">
+      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
         {stack.map(({ icon: Icon, label, detail }) => (
-          <article className="panel-soft rounded-[2rem] p-5" key={label}>
-            <Icon className="h-6 w-6 text-chad-green" />
+          <article className={cn('panel-soft group rounded-[2rem] border border-chad-green/10 p-5', cardHover)} key={label}>
+            <div className="grid h-11 w-11 place-items-center rounded-2xl bg-chad-green/10 text-chad-green transition group-hover:bg-chad-green/20">
+              <Icon className="h-5 w-5" />
+            </div>
             <h3 className="mt-4 text-xl font-black text-white">{label}</h3>
             <p className="mt-2 text-sm leading-6 text-white/52">{detail}</p>
           </article>

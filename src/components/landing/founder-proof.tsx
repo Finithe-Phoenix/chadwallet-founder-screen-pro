@@ -1,4 +1,6 @@
 import { CheckCircle2, Code2, DatabaseZap, Globe2, LockKeyhole, Rocket } from 'lucide-react';
+import { Reveal } from '@/components/ui/reveal';
+import { cardHover, cn } from '@/lib/utils';
 
 const proof = [
   {
@@ -48,17 +50,19 @@ export function FounderProof() {
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {proof.map(({ icon: Icon, title, text }, index) => (
-            <article className="panel-soft group rounded-[2rem] p-5 transition hover:-translate-y-1 hover:border-chad-green/30 hover:bg-chad-green/[0.065]" key={title}>
-              <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-chad-green/20 bg-chad-green/10 text-chad-green">
-                <Icon className="h-5 w-5" />
-              </div>
-              <div className="mb-3 flex items-center gap-2">
-                <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-white/36">0{index + 1}</span>
-                <span className="h-px flex-1 bg-white/10" />
-              </div>
-              <h3 className="text-xl font-black text-white">{title}</h3>
-              <p className="mt-3 leading-7 text-white/55">{text}</p>
-            </article>
+            <Reveal delay={index * 60} key={title}>
+              <article className={cn('panel-soft group h-full rounded-[2rem] border border-chad-green/10 p-5 hover:bg-chad-green/[0.065]', cardHover)}>
+                <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-chad-green/20 bg-chad-green/10 text-chad-green transition group-hover:bg-chad-green/20">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-white/55">0{index + 1}</span>
+                  <span className="h-px flex-1 bg-white/10" />
+                </div>
+                <h3 className="text-xl font-black text-white">{title}</h3>
+                <p className="mt-3 leading-7 text-white/55">{text}</p>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

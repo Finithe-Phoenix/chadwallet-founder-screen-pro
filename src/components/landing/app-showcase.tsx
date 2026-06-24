@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { StoreBadges } from '@/components/ui/store-badges';
+import { cardHover, cn } from '@/lib/utils';
 
 const flowShots = [
   { src: '/flow/launch-4.png', alt: 'Launch a token on ChadWallet' },
@@ -24,10 +25,11 @@ export function AppShowcase() {
         <StoreBadges className="mt-7 justify-center" />
       </div>
 
-      <div className="mt-12 overflow-hidden rounded-[2rem] border border-chad-green/15 bg-black/40 shadow-card">
+      <div className="mt-12 aspect-video overflow-hidden rounded-[2rem] border border-chad-green/15 bg-black/40 shadow-card">
         <video
-          className="h-auto w-full"
+          className="h-full w-full object-cover"
           src="/chadwallet.mp4"
+          poster="/screens/token.png"
           autoPlay
           muted
           loop
@@ -40,7 +42,7 @@ export function AppShowcase() {
         {flowShots.map((shot) => (
           <div
             key={shot.src}
-            className="overflow-hidden rounded-[1.6rem] border border-white/10 bg-black/30 transition hover:border-chad-green/40"
+            className={cn('overflow-hidden rounded-[1.6rem] border border-white/10 bg-black/30', cardHover)}
           >
             <Image
               src={shot.src}
@@ -49,6 +51,7 @@ export function AppShowcase() {
               height={2160}
               className="h-auto w-full"
               sizes="(max-width: 1024px) 100vw, 600px"
+              loading="lazy"
             />
           </div>
         ))}

@@ -2,6 +2,10 @@ export function cn(...values: Array<string | false | null | undefined>) {
   return values.filter(Boolean).join(' ');
 }
 
+// Shared interactive-card hover language, applied across landing + trading
+// surfaces so every card grid lifts/glows consistently.
+export const cardHover = 'transition duration-200 hover:-translate-y-1 hover:border-chad-green/40 hover:shadow-card';
+
 export function formatCurrency(value: number, maxFractionDigits = 2) {
   if (!Number.isFinite(value)) return '$0.00';
   if (Math.abs(value) < 0.01 && value !== 0) {
