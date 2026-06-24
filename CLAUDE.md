@@ -54,7 +54,7 @@ This is where live-vs-demo translation lives. `birdeyeFetch` throws if `BIRDEYE_
 - Import alias `@/*` → `./src/*`.
 - TypeScript strict mode is on; charts use `lightweight-charts`, icons use `lucide-react`.
 - Brand colors and animations are defined in `tailwind.config.ts` under the `chad` color namespace; the primary accent is `chad-green` `#00e676` (the real ChadWallet emerald). Use these tokens rather than ad-hoc hex values.
-- Official brand assets live in `public/`: `chadwallet-mark.png` (logo — white "chad" head on black), `screens/*.png` (App Store creatives, 1242×2688, used in the hero phone preview), `flow/*.png` (16:9 feature banners, used in `app-showcase.tsx`), and `chadwallet.mp4` (product video). The originals are unpacked under `brand-assets/`. The old `chadwallet-icon.svg`/`chadwallet-logo.svg` placeholders are unused.
+- Official brand assets live in `public/`: `chadwallet-mark.png` (logo — white "chad" head on black), `screens/*.png` (App Store creatives, 1242×2688, used in the hero phone preview), `flow/*.png` (16:9 feature banners, used in `app-showcase.tsx`), and `chadwallet.mp4` (product video). The originals are unpacked under `brand-assets/`.
 - `next.config.ts` marks the `@solana/kit` / `@solana-program/*` packages as commonjs externals — leave that webpack config in place.
 
 ## Environment variables
