@@ -1,7 +1,7 @@
 Hi Pengcheng — I finished the ChadWallet screen and went a bit further: it’s a deployable MVP with a live Solana data layer and a bonus trading terminal, not a static mock.
 
 Live preview: https://chadwallet-founder-screen-pro.vercel.app
-GitHub repo: <ADD_YOUR_GITHUB_REPO_URL>
+GitHub repo: https://github.com/Finithe-Phoenix/chadwallet-founder-screen-pro
 
 The fastest way in: open the live link in a fresh/incognito tab — a short guided tour auto-starts and walks you through every feature in ~30 seconds (or click “Take the tour” bottom-left anytime).
 
