@@ -29,7 +29,7 @@ export function MarketStatus() {
   }, []);
 
   return (
-    <div className="grid gap-3 md:grid-cols-4">
+    <div className="grid gap-3 md:grid-cols-4" data-tour="market-status">
       <div className="panel-soft rounded-3xl p-4">
         <Radio className="mb-3 h-5 w-5 text-chad-green" />
         <p className="text-xs font-black uppercase tracking-[0.16em] text-white/50">Data mode</p>

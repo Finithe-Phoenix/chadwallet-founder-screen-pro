@@ -3,6 +3,7 @@ import { Activity, ShieldCheck, Sparkles } from 'lucide-react';
 import { Header } from '@/components/landing/header';
 import { TokenBanner } from '@/components/token-banner';
 import { TradingTerminal } from '@/components/trading/trading-terminal';
+import { TerminalTour } from '@/components/tour/site-tours';
 import { bannerTokens } from '@/lib/mock-data';
 
 export default function TradePage() {
@@ -48,6 +49,7 @@ export default function TradePage() {
         </Suspense>
       </section>
       <TokenBanner tokens={bannerTokens} direction="right" compact />
+      <TerminalTour />
     </main>
   );
 }

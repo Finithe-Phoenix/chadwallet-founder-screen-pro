@@ -23,7 +23,7 @@ export function Hero() {
           Founding Engineer take-home MVP
         </div>
 
-        <div className="max-w-4xl">
+        <div className="max-w-4xl" data-tour="hero">
           <p className="text-sm font-black uppercase tracking-[0.28em] text-white/38">Social trading • Solana • AI-native velocity</p>
           <h1 className="mt-4 font-display text-5xl font-black tracking-[-0.08em] text-white sm:text-7xl lg:text-[5.5rem] lg:leading-[0.96]">
             Build the <span className="gradient-text">hype-to-trade</span> loop founders actually want to ship.

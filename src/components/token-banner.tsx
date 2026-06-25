@@ -21,7 +21,7 @@ export function TokenBanner({
   const duplicated = [...tokens, ...tokens];
 
   return (
-    <div className={cn('ticker-mask overflow-hidden border-y border-chad-green/10 bg-black/72 backdrop-blur-xl', compact ? 'py-2' : 'py-3')}>
+    <div className={cn('ticker-mask overflow-hidden border-y border-chad-green/10 bg-black/72 backdrop-blur-xl', compact ? 'py-2' : 'py-3')} data-tour="token-banner">
       <div className={cn('flex min-w-max gap-3 px-3', direction === 'left' ? 'animate-tickerLeft' : 'animate-tickerRight')}>
         {duplicated.map((token, index) => {
           const neutral = token.change === 0;

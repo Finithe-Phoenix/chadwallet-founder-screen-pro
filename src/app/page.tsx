@@ -8,6 +8,7 @@ import { DeliverySection } from '@/components/landing/delivery-section';
 import { Footer } from '@/components/landing/footer';
 import { WaitlistForm } from '@/components/landing/waitlist-form';
 import { TokenBanner } from '@/components/token-banner';
+import { LandingTour } from '@/components/tour/site-tours';
 import { Reveal } from '@/components/ui/reveal';
 import { bannerTokens } from '@/lib/mock-data';
 
@@ -42,6 +43,7 @@ export default function HomePage() {
       </Reveal>
       <TokenBanner tokens={bannerTokens} direction="right" />
       <Footer />
+      <LandingTour />
     </main>
   );
 }

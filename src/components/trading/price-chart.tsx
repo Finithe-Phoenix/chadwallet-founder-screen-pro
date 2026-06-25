@@ -96,7 +96,7 @@ export function PriceChart({ token }: { token: Token }) {
   }, [points]);
 
   return (
-    <div className="rounded-[1.8rem] border border-white/10 bg-black/35 p-4">
+    <div className="rounded-[1.8rem] border border-white/10 bg-black/35 p-4" data-tour="chart">
       <div className="mb-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.22em] text-chad-green">TradingView Lightweight Charts</p>

@@ -21,7 +21,7 @@ export function OrderTicket({ token }: { token: Token }) {
   const previewed = previewSignature === signature;
 
   return (
-    <aside className="glass rounded-[2rem] p-5">
+    <aside className="glass rounded-[2rem] p-5" data-tour="order-ticket">
       <div className="mb-4 flex items-start justify-between">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.26em] text-chad-green">Right rail</p>

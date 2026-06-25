@@ -35,7 +35,7 @@ export function TokenList({
   }, [tokens, query, savedOnly, isSaved]);
 
   return (
-    <aside className="glass overflow-hidden rounded-[2rem]">
+    <aside className="glass overflow-hidden rounded-[2rem]" data-tour="token-list">
       <div className="border-b border-chad-green/10 p-4">
         <div className="flex items-center justify-between gap-3">
           <div>
@@ -48,7 +48,7 @@ export function TokenList({
             <span className="rounded-full bg-white/5 px-3 py-1 text-xs font-black text-white/45">{filtered.length} pairs</span>
           )}
         </div>
-        <div className="mt-4 flex items-center gap-2 rounded-2xl border border-white/10 bg-black/40 px-3 py-2.5 text-white/40 focus-within:border-chad-green/40">
+        <div className="mt-4 flex items-center gap-2 rounded-2xl border border-white/10 bg-black/40 px-3 py-2.5 text-white/40 focus-within:border-chad-green/40" data-tour="search">
           <Search className="h-4 w-4 shrink-0" />
           <input
             aria-label="Search tokens"
@@ -69,6 +69,7 @@ export function TokenList({
             'mt-3 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-black uppercase tracking-[0.14em] transition',
             savedOnly ? 'border-chad-gold/40 bg-chad-gold/10 text-chad-gold' : 'border-white/10 bg-white/[0.03] text-white/50 hover:text-white'
           )}
+          data-tour="watchlist"
           onClick={() => setSavedOnly((value) => !value)}
           type="button"
         >
